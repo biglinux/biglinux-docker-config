@@ -63,13 +63,10 @@ post_install() {
 
     configureContainerdLimit
 
-    # Enable Docker to start on boot
-    printMsg "Enabling Docker service..."
-    systemctl enable docker
-
-    # Start Docker service
-    printMsg "Starting Docker service..."
-    systemctl start docker
+    # Docker starts when its socket is first used; biglinux-improve-compatibility
+    # starts it at boot only for containers that restart with it.
+    printMsg "Enabling the Docker socket..."
+    systemctl enable --now docker.socket
 
     # Make Docker usable right now, without re-login
     grantRunningSessionAccess
